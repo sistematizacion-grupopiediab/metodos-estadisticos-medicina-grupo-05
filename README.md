@@ -6,7 +6,12 @@ análisis de datos mediante métodos estadísticos, utilizando documentos reprod
 Sistematizar los procedimientos de análisis estadístico 
 para facilitar la interpretación, organización y 
 reproducción de los resultados. 
-## Objetivos específicos - Organizar y preparar bases de datos. - Aplicar métodos estadísticos descriptivos e inferenciales. - Elaborar tablas y gráficos estadísticos. - Interpretar los resultados obtenidos. - Documentar los procedimientos de análisis. 
+## Objetivos específicos 
+- Organizar y preparar bases de datos.
+- Aplicar métodos estadísticos descriptivos e inferenciales.
+- Elaborar tablas y gráficos estadísticos.
+- Interpretar los resultados obtenidos.
+- Documentar los procedimientos de análisis. 
 ## Metodología 
 1. Recolección de datos. 
 2. Limpieza y preparación de datos. 
