@@ -1,0 +1,139 @@
+---
+title: "Gráficos, correlación y pruebas de hipótesis"
+subtitle: "Actividad física y frecuencia cardiaca"
+format: html
+editor: visual
+---
+
+## \## Datos
+
+```{r}
+set.seed(2026)
+n <- 120
+
+datos <- data.frame(
+  id = 1:n,
+  edad = sample(18:60, n, replace = TRUE),
+  sexo = sample(c("Femenino", "Masculino"), n, replace = TRUE),
+  imc = round(rnorm(n, 25, 3.5), 1),
+  minutos_semana = round(pmax(0, rnorm(n, 130, 80)))
+)
+
+datos$fc_reposo <- round(80 - 0.06 * datos$minutos_semana +
+                         0.15 * (datos$edad - 35) +
+                         0.30 * (datos$imc - 25) + rnorm(n, 0, 5))
+
+datos$nivel_actividad <- cut(datos$minutos_semana, c(-Inf, 59, 149, Inf),
+                             labels = c("Bajo", "Moderado", "Alto"))
+datos$categoria_fc <- cut(datos$fc_reposo, c(-Inf, 64, 79, Inf),
+                          labels = c("Baja", "Intermedia", "Elevada"))
+
+dir.create("../graficos", showWarnings = FALSE)
+```
+
+## Gráficos estadísticos
+
+### Histograma de la frecuencia cardiaca en reposo
+
+```{r}
+png("../graficos/histograma_fc.png", width = 800, height = 600)
+hist(datos$fc_reposo, breaks = 10, col = "steelblue", border = "white",
+     main = "Distribución de la frecuencia cardiaca en reposo",
+     xlab = "Frecuencia cardiaca en reposo (latidos por minuto)",
+     ylab = "Frecuencia")
+dev.off()
+
+hist(datos$fc_reposo, breaks = 10, col = "steelblue", border = "white",
+     main = "Distribución de la frecuencia cardiaca en reposo",
+     xlab = "Frecuencia cardiaca en reposo (latidos por minuto)",
+     ylab = "Frecuencia")
+```
+
+### Gráfico de barras del nivel de actividad física
+
+```{r}
+png("../graficos/barras_nivel_actividad.png", width = 800, height = 600)
+barplot(table(datos$nivel_actividad), col = c("tomato", "gold", "seagreen"),
+        main = "Participantes según nivel de actividad física",
+        xlab = "Nivel de actividad física", ylab = "Número de participantes")
+dev.off()
+
+barplot(table(datos$nivel_actividad), col = c("tomato", "gold", "seagreen"),
+        main = "Participantes según nivel de actividad física",
+        xlab = "Nivel de actividad física", ylab = "Número de participantes")
+```
+
+### Diagrama de cajas según nivel de actividad
+
+```{r}
+png("../graficos/boxplot_fc_nivel.png", width = 800, height = 600)
+boxplot(fc_reposo ~ nivel_actividad, data = datos,
+        col = c("tomato", "gold", "seagreen"),
+        main = "Frecuencia cardiaca en reposo según nivel de actividad",
+        xlab = "Nivel de actividad física",
+        ylab = "Frecuencia cardiaca en reposo (latidos por minuto)")
+dev.off()
+
+boxplot(fc_reposo ~ nivel_actividad, data = datos,
+        col = c("tomato", "gold", "seagreen"),
+        main = "Frecuencia cardiaca en reposo según nivel de actividad",
+        xlab = "Nivel de actividad física",
+        ylab = "Frecuencia cardiaca en reposo (latidos por minuto)")
+```
+
+### Diagrama de dispersión
+
+```{r}
+png("../graficos/dispersion_fc_minutos.png", width = 800, height = 600)
+plot(datos$minutos_semana, datos$fc_reposo, pch = 19,
+     col = rgb(0.2, 0.4, 0.7, 0.6),
+     main = "Actividad física y frecuencia cardiaca en reposo",
+     xlab = "Minutos de actividad física por semana",
+     ylab = "Frecuencia cardiaca en reposo (latidos por minuto)")
+abline(lm(fc_reposo ~ minutos_semana, data = datos), col = "red", lwd = 2)
+dev.off()
+
+plot(datos$minutos_semana, datos$fc_reposo, pch = 19,
+     col = rgb(0.2, 0.4, 0.7, 0.6),
+     main = "Actividad física y frecuencia cardiaca en reposo",
+     xlab = "Minutos de actividad física por semana",
+     ylab = "Frecuencia cardiaca en reposo (latidos por minuto)")
+abline(lm(fc_reposo ~ minutos_semana, data = datos), col = "red", lwd = 2)
+```
+
+## Prueba de normalidad
+
+```{r}
+shapiro.test(datos$fc_reposo)
+shapiro.test(datos$minutos_semana)
+```
+
+Si p es menor de 0,05, la variable no sigue una distribución normal y se usan pruebas no paramétricas.
+
+## Correlación
+
+```{r}
+cor.test(datos$minutos_semana, datos$fc_reposo, method = "spearman", exact = FALSE)
+cor.test(datos$minutos_semana, datos$fc_reposo, method = "pearson")
+```
+
+## Comparación de la frecuencia cardiaca según nivel de actividad
+
+```{r}
+kruskal.test(fc_reposo ~ nivel_actividad, data = datos)
+```
+
+## Prueba de chi cuadrado
+
+```{r}
+tabla_cont <- table(datos$nivel_actividad, datos$categoria_fc)
+tabla_cont
+chisq.test(tabla_cont)
+```
+
+## Regresión lineal simple
+
+```{r}
+modelo <- lm(fc_reposo ~ minutos_semana, data = datos)
+summary(modelo)
+```
