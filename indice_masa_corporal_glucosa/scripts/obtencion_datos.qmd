@@ -1,0 +1,82 @@
+---
+title: "Obtención de datos"
+subtitle: "Índice de masa corporal y glucosa en ayunas"
+format: html
+editor: visual
+---
+
+## Población y muestra
+
+La población son adultos de 18 a 60 años. La muestra consta de 200 participantes generados mediante simulación en R. No se usaron datos de pacientes reales.
+
+## Base principal
+
+```{r}
+set.seed(2028)
+n <- 200
+
+datos <- data.frame(
+  id = 1:n,
+  edad = sample(18:60, n, replace = TRUE),
+  sexo = sample(c("Femenino", "Masculino"), n, replace = TRUE)
+)
+
+datos$talla_m <- round(ifelse(datos$sexo == "Masculino",
+                              rnorm(n, 1.68, 0.07), rnorm(n, 1.57, 0.06)), 2)
+datos$imc <- round(pmin(pmax(rnorm(n, 26.5, 4.5), 17), 42), 1)
+datos$peso_kg <- round(datos$imc * datos$talla_m^2, 1)
+
+datos$glucosa_ayunas <- round(pmax(60, 86 + 1.5 * (datos$imc - 25) +
+                                   0.3 * (datos$edad - 35) + rnorm(n, 0, 10)))
+
+datos$categoria_imc <- cut(datos$imc, c(-Inf, 18.49, 24.99, 29.99, Inf),
+                           labels = c("Bajo peso", "Normal", "Sobrepeso", "Obesidad"))
+datos$categoria_glucemia <- cut(datos$glucosa_ayunas, c(-Inf, 99, 125, Inf),
+                                labels = c("Normal", "Prediabetes", "Diabetes"))
+```
+
+## Bases complementarias
+
+```{r}
+set.seed(2029)
+
+habitos <- data.frame(
+  id = datos$id,
+  actividad_fisica_min = round(pmax(0, rnorm(n, 120, 70))),
+  tabaquismo = sample(c("No fumador", "Exfumador", "Fumador"), n,
+                      replace = TRUE, prob = c(0.65, 0.15, 0.20)),
+  horas_sueno = round(pmin(pmax(rnorm(n, 7, 1), 4), 10), 1)
+)
+
+laboratorio <- data.frame(
+  id = datos$id,
+  hba1c = round(5 + 0.012 * (datos$glucosa_ayunas - 90) + rnorm(n, 0, 0.2), 1),
+  colesterol_total = round(170 + 1.5 * (datos$imc - 25) +
+                           0.5 * (datos$edad - 35) + rnorm(n, 0, 20)),
+  trigliceridos = round(pmax(40, 110 + 4 * (datos$imc - 25) + rnorm(n, 0, 30)))
+)
+
+antecedentes <- data.frame(
+  id = datos$id,
+  antecedente_familiar_dm = sample(c("No", "Sí"), n, replace = TRUE, prob = c(0.7, 0.3)),
+  hipertension = sample(c("No", "Sí"), n, replace = TRUE, prob = c(0.85, 0.15))
+)
+```
+
+## Exportación a CSV
+
+```{r}
+write.csv(datos, "../data/datos_simulados.csv", row.names = FALSE)
+write.csv(habitos, "../data/habitos_vida.csv", row.names = FALSE)
+write.csv(laboratorio, "../data/laboratorio.csv", row.names = FALSE)
+write.csv(antecedentes, "../data/antecedentes.csv", row.names = FALSE)
+```
+
+## Vista previa
+
+```{r}
+head(datos)
+head(habitos)
+head(laboratorio)
+head(antecedentes)
+```
