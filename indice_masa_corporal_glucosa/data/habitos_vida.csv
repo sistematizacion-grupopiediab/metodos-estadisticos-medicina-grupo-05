@@ -1,0 +1,201 @@
+"id","actividad_fisica_min","tabaquismo","horas_sueno"
+1,24,"No fumador",7.2
+2,0,"No fumador",7.5
+3,104,"No fumador",6.9
+4,111,"No fumador",8.5
+5,153,"No fumador",8
+6,194,"No fumador",7.8
+7,224,"No fumador",6
+8,178,"Fumador",7.1
+9,201,"No fumador",8.4
+10,205,"No fumador",6.3
+11,82,"Exfumador",7.5
+12,86,"No fumador",5.5
+13,128,"No fumador",6.2
+14,0,"Fumador",6.8
+15,57,"No fumador",7.1
+16,146,"No fumador",7.6
+17,218,"No fumador",5
+18,150,"Exfumador",7.7
+19,208,"Fumador",6.2
+20,39,"No fumador",8.4
+21,122,"No fumador",8.8
+22,75,"No fumador",7.4
+23,206,"No fumador",8
+24,162,"No fumador",6.4
+25,120,"No fumador",6.4
+26,140,"No fumador",7.9
+27,140,"No fumador",7.2
+28,169,"No fumador",7.8
+29,56,"No fumador",9.2
+30,43,"Exfumador",6.7
+31,91,"No fumador",6.9
+32,0,"Exfumador",7
+33,155,"Exfumador",7
+34,154,"No fumador",8.3
+35,0,"Fumador",7.6
+36,150,"No fumador",5.2
+37,86,"No fumador",7.6
+38,323,"No fumador",8.2
+39,182,"No fumador",6.5
+40,113,"No fumador",8.1
+41,164,"Exfumador",4.7
+42,38,"No fumador",5.6
+43,37,"No fumador",8.5
+44,309,"Fumador",6.2
+45,72,"No fumador",6.6
+46,26,"Fumador",7.8
+47,143,"No fumador",6.5
+48,10,"Exfumador",6.1
+49,144,"No fumador",7.6
+50,126,"No fumador",6.3
+51,112,"No fumador",8
+52,149,"Fumador",5.9
+53,81,"Exfumador",8.3
+54,159,"Exfumador",6.9
+55,153,"No fumador",8.2
+56,0,"No fumador",5.6
+57,251,"No fumador",7.1
+58,85,"No fumador",8.7
+59,100,"No fumador",8.3
+60,83,"Fumador",7.4
+61,171,"No fumador",6.9
+62,122,"No fumador",7.3
+63,92,"No fumador",7.4
+64,149,"No fumador",6.6
+65,105,"Exfumador",8.2
+66,189,"No fumador",5
+67,184,"No fumador",9.1
+68,155,"Fumador",5.6
+69,245,"No fumador",7.3
+70,193,"No fumador",7.2
+71,126,"No fumador",7.7
+72,26,"No fumador",7.4
+73,161,"No fumador",8.2
+74,144,"No fumador",7.3
+75,162,"No fumador",7.3
+76,180,"No fumador",7.9
+77,48,"No fumador",8.2
+78,92,"No fumador",6.9
+79,0,"Fumador",5.5
+80,176,"No fumador",7.5
+81,257,"No fumador",6.9
+82,116,"No fumador",7.6
+83,32,"No fumador",7
+84,198,"No fumador",6
+85,201,"No fumador",6.4
+86,87,"No fumador",6
+87,0,"Fumador",5.7
+88,103,"No fumador",5.5
+89,65,"No fumador",6.9
+90,163,"Fumador",8.7
+91,16,"No fumador",7.4
+92,173,"No fumador",6
+93,48,"No fumador",8.1
+94,9,"No fumador",5.9
+95,120,"Exfumador",7.1
+96,198,"No fumador",6.2
+97,252,"Exfumador",7.2
+98,223,"Fumador",5.8
+99,143,"Fumador",6.8
+100,0,"No fumador",7.6
+101,59,"Exfumador",7.4
+102,161,"No fumador",7.8
+103,135,"No fumador",8.7
+104,66,"Fumador",6.9
+105,94,"Exfumador",5.1
+106,56,"No fumador",6.8
+107,256,"No fumador",6.3
+108,103,"No fumador",8
+109,0,"No fumador",6.2
+110,89,"No fumador",8.5
+111,67,"No fumador",6.8
+112,149,"No fumador",9.8
+113,142,"No fumador",6.2
+114,63,"Exfumador",7.6
+115,173,"No fumador",7.1
+116,0,"No fumador",7.6
+117,28,"No fumador",5.5
+118,0,"No fumador",6.6
+119,152,"No fumador",7.9
+120,63,"No fumador",6.6
+121,67,"No fumador",7.9
+122,45,"No fumador",6.2
+123,155,"No fumador",8.5
+124,195,"No fumador",7
+125,39,"No fumador",6.9
+126,58,"Fumador",7.7
+127,126,"No fumador",6
+128,56,"No fumador",6.9
+129,133,"No fumador",7.2
+130,45,"No fumador",7.2
+131,111,"No fumador",6.4
+132,1,"Exfumador",7
+133,159,"Fumador",9
+134,184,"No fumador",6.4
+135,173,"Exfumador",5.7
+136,111,"Exfumador",5.9
+137,150,"No fumador",5.8
+138,170,"No fumador",8.2
+139,182,"No fumador",5.5
+140,230,"No fumador",8.1
+141,152,"No fumador",6
+142,153,"No fumador",8.3
+143,88,"Fumador",7.3
+144,212,"No fumador",5.6
+145,185,"Exfumador",9
+146,44,"No fumador",5.9
+147,222,"No fumador",6.5
+148,250,"No fumador",8.9
+149,156,"No fumador",4.8
+150,178,"No fumador",7.6
+151,100,"No fumador",6.9
+152,179,"Fumador",8.2
+153,125,"No fumador",6.5
+154,205,"Exfumador",7
+155,139,"No fumador",5.3
+156,76,"No fumador",7.5
+157,42,"No fumador",6.6
+158,75,"No fumador",6.6
+159,220,"No fumador",8.5
+160,103,"No fumador",7.6
+161,195,"No fumador",5.5
+162,141,"No fumador",7.6
+163,126,"Fumador",8.6
+164,264,"No fumador",5.3
+165,156,"No fumador",6.1
+166,149,"No fumador",7.2
+167,102,"Exfumador",6.3
+168,139,"No fumador",7
+169,187,"Fumador",7.5
+170,0,"No fumador",6.6
+171,13,"Fumador",6.8
+172,137,"Fumador",7
+173,96,"No fumador",7.5
+174,166,"Fumador",7.5
+175,195,"No fumador",7.4
+176,0,"No fumador",6.1
+177,212,"No fumador",7.4
+178,68,"No fumador",6.9
+179,205,"No fumador",7.5
+180,161,"No fumador",7.5
+181,132,"No fumador",5.6
+182,114,"No fumador",5.6
+183,85,"No fumador",8.6
+184,165,"No fumador",7.5
+185,108,"Fumador",6.6
+186,217,"No fumador",6.3
+187,84,"No fumador",6.7
+188,217,"No fumador",7.3
+189,123,"Fumador",8
+190,0,"No fumador",7
+191,131,"No fumador",7.2
+192,98,"No fumador",8.3
+193,134,"Exfumador",6.3
+194,89,"Fumador",6.5
+195,73,"Fumador",7
+196,0,"No fumador",8.2
+197,169,"No fumador",8.6
+198,70,"Fumador",9.2
+199,91,"No fumador",8
+200,71,"No fumador",9.4
