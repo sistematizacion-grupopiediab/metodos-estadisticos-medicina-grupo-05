@@ -1,0 +1,103 @@
+---
+title: "Resultados"
+subtitle: "Actividad física y frecuencia cardiaca"
+format: html
+editor: visual
+---
+
+## Datos
+
+```{r}
+set.seed(2026)
+n <- 120
+
+datos <- data.frame(
+  id = 1:n,
+  edad = sample(18:60, n, replace = TRUE),
+  sexo = sample(c("Femenino", "Masculino"), n, replace = TRUE),
+  imc = round(rnorm(n, 25, 3.5), 1),
+  minutos_semana = round(pmax(0, rnorm(n, 130, 80)))
+)
+
+datos$fc_reposo <- round(80 - 0.06 * datos$minutos_semana +
+                         0.15 * (datos$edad - 35) +
+                         0.30 * (datos$imc - 25) + rnorm(n, 0, 5))
+
+datos$nivel_actividad <- cut(datos$minutos_semana, c(-Inf, 59, 149, Inf),
+                             labels = c("Bajo", "Moderado", "Alto"))
+datos$categoria_fc <- cut(datos$fc_reposo, c(-Inf, 64, 79, Inf),
+                          labels = c("Baja", "Intermedia", "Elevada"))
+
+dir.create("../resultados", showWarnings = FALSE)
+```
+
+## Tabla de medidas descriptivas
+
+```{r}
+moda <- function(x) {
+  u <- unique(x)
+  u[which.max(tabulate(match(x, u)))]
+}
+
+vars <- c("edad", "imc", "minutos_semana", "fc_reposo")
+
+descriptiva <- data.frame(
+  variable = vars,
+  media = sapply(datos[vars], mean),
+  mediana = sapply(datos[vars], median),
+  moda = sapply(datos[vars], moda),
+  desviacion_estandar = sapply(datos[vars], sd)
+)
+descriptiva[, -1] <- round(descriptiva[, -1], 2)
+rownames(descriptiva) <- NULL
+
+write.csv(descriptiva, "../resultados/tabla_descriptiva.csv", row.names = FALSE)
+descriptiva
+```
+
+## Tabla de frecuencia del nivel de actividad
+
+```{r}
+f <- table(datos$nivel_actividad)
+frecuencia_nivel <- data.frame(
+  nivel = names(f),
+  frecuencia = as.vector(f),
+  porcentaje = round(as.vector(prop.table(f)) * 100, 1)
+)
+
+write.csv(frecuencia_nivel, "../resultados/tabla_frecuencia_nivel.csv", row.names = FALSE)
+frecuencia_nivel
+```
+
+## Tabla de contingencia
+
+```{r}
+tabla_cont <- table(Nivel_actividad = datos$nivel_actividad,
+                    Categoria_FC = datos$categoria_fc)
+
+write.csv(as.data.frame.matrix(addmargins(tabla_cont)),
+          "../resultados/tabla_contingencia.csv")
+addmargins(tabla_cont)
+```
+
+## Resultados de las pruebas estadísticas
+
+```{r}
+spearman <- cor.test(datos$minutos_semana, datos$fc_reposo,
+                     method = "spearman", exact = FALSE)
+kruskal <- kruskal.test(fc_reposo ~ nivel_actividad, data = datos)
+chi <- suppressWarnings(chisq.test(tabla_cont))
+
+pruebas <- data.frame(
+  prueba = c("Correlación de Spearman", "Kruskal Wallis", "Chi cuadrado"),
+  estadistico = round(c(spearman$estimate, kruskal$statistic, chi$statistic), 3),
+  valor_p = signif(c(spearman$p.value, kruskal$p.value, chi$p.value), 3)
+)
+
+write.csv(pruebas, "../resultados/pruebas_estadisticas.csv", row.names = FALSE)
+pruebas
+```
+
+## Interpretación
+
+Valor p menor de 0,05 indica evidencia de relación o diferencia. Un coeficiente de Spearman negativo indica que, a mayor tiempo de actividad física semanal, menor frecuencia cardiaca en reposo.
