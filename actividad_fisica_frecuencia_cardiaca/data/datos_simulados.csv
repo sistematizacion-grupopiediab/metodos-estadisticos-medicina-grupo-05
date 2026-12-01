@@ -119,31 +119,3 @@
 118,38,"Femenino",21.4,168,64,"Alto","Baja"
 119,19,"Masculino",27.6,216,58,"Alto","Baja"
 120,21,"Masculino",28.4,0,81,"Bajo","Elevada"
-
-## Bases complementarias
-Todas se relacionan con `datos_simulados.csv` mediante la variable `id`.
-
-### habitos_vida.csv
-| Variable | Descripción | Tipo | Escala o unidad |
-|---|---|---|---|
-| id | Identificador del participante | Cualitativa | Código |
-| tabaquismo | Condición de fumador | Cualitativa nominal | No fumador, Exfumador, Fumador |
-| horas_sueno | Horas de sueño por noche | Cuantitativa continua | Horas |
-| tipo_actividad | Tipo de actividad física | Cualitativa nominal | Ninguna, Aeróbica, Fuerza, Mixta |
-
-### mediciones_clinicas.csv
-| Variable | Descripción | Tipo | Escala o unidad |
-|---|---|---|---|
-| id | Identificador del participante | Cualitativa | Código |
-| talla_m | Talla | Cuantitativa continua | Metros |
-| peso_kg | Peso | Cuantitativa continua | Kilogramos |
-| pas | Presión arterial sistólica | Cuantitativa discreta | mmHg |
-| pad | Presión arterial diastólica | Cuantitativa discreta | mmHg |
-
-### fc_esfuerzo.csv
-| Variable | Descripción | Tipo | Escala o unidad |
-|---|---|---|---|
-| id | Identificador del participante | Cualitativa | Código |
-| fc_maxima | FC máxima estimada (220 menos la edad) | Cuantitativa discreta | Latidos por minuto |
-| fc_esfuerzo | FC durante el esfuerzo | Cuantitativa discreta | Latidos por minuto |
-| fc_recuperacion_1min | FC al minuto de recuperación | Cuantitativa discreta | Latidos por minuto |
