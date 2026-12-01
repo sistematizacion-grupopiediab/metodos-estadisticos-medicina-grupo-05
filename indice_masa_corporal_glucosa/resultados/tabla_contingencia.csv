@@ -1,0 +1,6 @@
+"","Normal","Prediabetes","Diabetes","Sum"
+"Bajo peso",5,0,0,5
+"Normal",67,5,0,72
+"Sobrepeso",67,18,0,85
+"Obesidad",18,20,0,38
+"Sum",157,43,0,200
