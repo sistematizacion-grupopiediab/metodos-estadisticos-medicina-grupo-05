@@ -1,0 +1,67 @@
+---
+title: "Estadística descriptiva"
+subtitle: "Actividad física y frecuencia cardiaca"
+format: html
+editor: visual
+---
+
+\## Datos
+
+```{r}
+set.seed(2026)
+n <- 120
+
+datos <- data.frame(
+  id = 1:n,
+  edad = sample(18:60, n, replace = TRUE),
+  sexo = sample(c("Femenino", "Masculino"), n, replace = TRUE),
+  imc = round(rnorm(n, 25, 3.5), 1),
+  minutos_semana = round(pmax(0, rnorm(n, 130, 80)))
+)
+
+datos$fc_reposo <- round(80 - 0.06 * datos$minutos_semana +
+                         0.15 * (datos$edad - 35) +
+                         0.30 * (datos$imc - 25) + rnorm(n, 0, 5))
+
+datos$nivel_actividad <- cut(datos$minutos_semana, c(-Inf, 59, 149, Inf),
+                             labels = c("Bajo", "Moderado", "Alto"))
+datos$categoria_fc <- cut(datos$fc_reposo, c(-Inf, 64, 79, Inf),
+                          labels = c("Baja", "Intermedia", "Elevada"))
+```
+
+\## Medidas descriptivas
+
+```{r}
+moda <- function(x) {
+  u <- unique(x)
+  u[which.max(tabulate(match(x, u)))]
+}
+
+vars <- c("edad", "imc", "minutos_semana", "fc_reposo")
+
+descriptiva <- data.frame(
+  variable = vars,
+  media = sapply(datos[vars], mean),
+  mediana = sapply(datos[vars], median),
+  moda = sapply(datos[vars], moda),
+  desviacion_estandar = sapply(datos[vars], sd)
+)
+descriptiva[, -1] <- round(descriptiva[, -1], 2)
+rownames(descriptiva) <- NULL
+descriptiva
+```
+
+\## Tablas de frecuencia
+
+```{r}
+tabla_frecuencia <- function(x) {
+  f <- table(x)
+  data.frame(categoria = names(f),
+             frecuencia = as.vector(f),
+             porcentaje = round(as.vector(prop.table(f)) * 100, 1))
+}
+
+tabla_frecuencia(datos$sexo)
+tabla_frecuencia(datos$nivel_actividad)
+tabla_frecuencia(datos$categoria_fc)
+```
