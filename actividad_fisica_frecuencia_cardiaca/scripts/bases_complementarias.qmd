@@ -1,0 +1,54 @@
+---
+title: "bases_complementarias"
+format: html
+editor: visual
+---
+
+## 
+
+```{r}
+set.seed(2027)
+
+# 1. Hábitos de vida
+habitos_vida <- data.frame(
+  id = datos$id,
+  tabaquismo = sample(c("No fumador", "Exfumador", "Fumador"), n,
+                      replace = TRUE, prob = c(0.65, 0.15, 0.20)),
+  horas_sueno = round(pmin(pmax(rnorm(n, 7, 1), 4), 10), 1)
+)
+habitos_vida$tipo_actividad <- ifelse(datos$minutos_semana < 30, "Ninguna",
+                               sample(c("Aeróbica", "Fuerza", "Mixta"), n, replace = TRUE))
+
+# 2. Mediciones clínicas
+talla_m <- round(ifelse(datos$sexo == "Masculino",
+                        rnorm(n, 1.68, 0.07), rnorm(n, 1.57, 0.06)), 2)
+mediciones_clinicas <- data.frame(
+  id = datos$id,
+  talla_m = talla_m,
+  peso_kg = round(datos$imc * talla_m^2, 1),
+  pas = round(105 + 0.4 * (datos$edad - 35) + 0.8 * (datos$imc - 25) -
+              0.02 * datos$minutos_semana +
+              ifelse(datos$sexo == "Masculino", 4, 0) + rnorm(n, 0, 8)),
+  pad = round(70 + 0.2 * (datos$edad - 35) + 0.5 * (datos$imc - 25) +
+              rnorm(n, 0, 6))
+)
+
+# 3. Frecuencia cardiaca durante el esfuerzo
+fc_esfuerzo <- data.frame(
+  id = datos$id,
+  fc_maxima = 220 - datos$edad
+)
+fc_esfuerzo$fc_esfuerzo <- round(fc_esfuerzo$fc_maxima *
+                           (0.80 - 0.0004 * datos$minutos_semana) + rnorm(n, 0, 4))
+fc_esfuerzo$fc_recuperacion_1min <- round(fc_esfuerzo$fc_esfuerzo -
+                           (14 + 0.04 * datos$minutos_semana) + rnorm(n, 0, 4))
+
+# Exportar
+write.csv(habitos_vida, "../data/habitos_vida.csv", row.names = FALSE)
+write.csv(mediciones_clinicas, "../data/mediciones_clinicas.csv", row.names = FALSE)
+write.csv(fc_esfuerzo, "../data/fc_esfuerzo.csv", row.names = FALSE)
+
+head(habitos_vida)
+head(mediciones_clinicas)
+head(fc_esfuerzo)
+```
