@@ -1,0 +1,105 @@
+---
+title: "Resultados"
+subtitle: "Índice de masa corporal y glucosa en ayunas"
+format: html
+editor: visual
+---
+
+## Datos
+
+```{r}
+set.seed(2028)
+n <- 200
+
+datos <- data.frame(
+  id = 1:n,
+  edad = sample(18:60, n, replace = TRUE),
+  sexo = sample(c("Femenino", "Masculino"), n, replace = TRUE)
+)
+
+datos$talla_m <- round(ifelse(datos$sexo == "Masculino",
+                              rnorm(n, 1.68, 0.07), rnorm(n, 1.57, 0.06)), 2)
+datos$imc <- round(pmin(pmax(rnorm(n, 26.5, 4.5), 17), 42), 1)
+datos$peso_kg <- round(datos$imc * datos$talla_m^2, 1)
+
+datos$glucosa_ayunas <- round(pmax(60, 86 + 1.5 * (datos$imc - 25) +
+                                   0.3 * (datos$edad - 35) + rnorm(n, 0, 10)))
+
+datos$categoria_imc <- cut(datos$imc, c(-Inf, 18.49, 24.99, 29.99, Inf),
+                           labels = c("Bajo peso", "Normal", "Sobrepeso", "Obesidad"))
+datos$categoria_glucemia <- cut(datos$glucosa_ayunas, c(-Inf, 99, 125, Inf),
+                                labels = c("Normal", "Prediabetes", "Diabetes"))
+
+dir.create("../resultados", showWarnings = FALSE)
+```
+
+## Tabla de medidas descriptivas
+
+```{r}
+moda <- function(x) {
+  u <- unique(x)
+  u[which.max(tabulate(match(x, u)))]
+}
+
+vars <- c("edad", "peso_kg", "imc", "glucosa_ayunas")
+
+descriptiva <- data.frame(
+  variable = vars,
+  media = sapply(datos[vars], mean),
+  mediana = sapply(datos[vars], median),
+  moda = sapply(datos[vars], moda),
+  desviacion_estandar = sapply(datos[vars], sd)
+)
+descriptiva[, -1] <- round(descriptiva[, -1], 2)
+rownames(descriptiva) <- NULL
+
+write.csv(descriptiva, "../resultados/tabla_descriptiva.csv", row.names = FALSE)
+descriptiva
+```
+
+## Tabla de frecuencia de la categoría de IMC
+
+```{r}
+f <- table(datos$categoria_imc)
+frecuencia_imc <- data.frame(
+  categoria = names(f),
+  frecuencia = as.vector(f),
+  porcentaje = round(as.vector(prop.table(f)) * 100, 1)
+)
+
+write.csv(frecuencia_imc, "../resultados/tabla_frecuencia_imc.csv", row.names = FALSE)
+frecuencia_imc
+```
+
+## Tabla de contingencia
+
+```{r}
+tabla_cont <- table(Categoria_IMC = datos$categoria_imc,
+                    Categoria_glucemia = datos$categoria_glucemia)
+
+write.csv(as.data.frame.matrix(addmargins(tabla_cont)),
+          "../resultados/tabla_contingencia.csv")
+addmargins(tabla_cont)
+```
+
+## Resultados de las pruebas estadísticas
+
+```{r}
+spearman <- cor.test(datos$imc, datos$glucosa_ayunas,
+                     method = "spearman", exact = FALSE)
+kruskal <- kruskal.test(glucosa_ayunas ~ categoria_imc, data = datos)
+chi <- suppressWarnings(chisq.test(tabla_cont))
+
+pruebas <- data.frame(
+  prueba = c("Correlación de Spearman", "Kruskal Wallis", "Chi cuadrado"),
+  estadistico = round(c(spearman$estimate, kruskal$statistic, chi$statistic), 3),
+  valor_p = signif(c(spearman$p.value, kruskal$p.value, chi$p.value), 3)
+)
+
+write.csv(pruebas, "../resultados/pruebas_estadisticas.csv", row.names = FALSE)
+pruebas
+```
+
+## Interpretación
+
+Valor p menor de 0,05 indica evidencia de relación o diferencia. Un coeficiente de Spearman positivo indica que, a mayor índice de masa corporal, mayor glucosa en ayunas.
