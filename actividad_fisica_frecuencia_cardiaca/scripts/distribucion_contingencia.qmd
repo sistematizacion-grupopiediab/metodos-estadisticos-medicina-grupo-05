@@ -1,0 +1,93 @@
+---
+title: "Distribución de frecuencias y tabla de contingencia"
+subtitle: "Actividad física y frecuencia cardiaca"
+format: html
+editor: visual
+---
+
+\## Datos
+
+```{r}
+set.seed(2026)
+n <- 120
+
+datos <- data.frame(
+  id = 1:n,
+  edad = sample(18:60, n, replace = TRUE),
+  sexo = sample(c("Femenino", "Masculino"), n, replace = TRUE),
+  imc = round(rnorm(n, 25, 3.5), 1),
+  minutos_semana = round(pmax(0, rnorm(n, 130, 80)))
+)
+
+datos$fc_reposo <- round(80 - 0.06 * datos$minutos_semana +
+                         0.15 * (datos$edad - 35) +
+                         0.30 * (datos$imc - 25) + rnorm(n, 0, 5))
+
+datos$nivel_actividad <- cut(datos$minutos_semana, c(-Inf, 59, 149, Inf),
+                             labels = c("Bajo", "Moderado", "Alto"))
+datos$categoria_fc <- cut(datos$fc_reposo, c(-Inf, 64, 79, Inf),
+                          labels = c("Baja", "Intermedia", "Elevada"))
+```
+
+\## Distribución de frecuencias de la frecuencia cardiaca en reposo
+
+```{r}
+limites <- seq(floor(min(datos$fc_reposo) / 5) * 5,
+               ceiling((max(datos$fc_reposo) + 1) / 5) * 5, by = 5)
+
+intervalos <- cut(datos$fc_reposo, breaks = limites, right = FALSE)
+fi <- as.vector(table(intervalos))
+
+distribucion <- data.frame(
+  intervalo = levels(intervalos),
+  fi = fi,
+  Fi = cumsum(fi),
+  hi_porcentaje = round(fi / sum(fi) * 100, 1),
+  Hi_porcentaje = round(cumsum(fi) / sum(fi) * 100, 1)
+)
+distribucion
+```
+
+\## Distribución de frecuencias de los minutos de actividad física semanal
+
+```{r}
+limites2 <- seq(0, ceiling((max(datos$minutos_semana) + 1) / 60) * 60, by = 60)
+
+intervalos2 <- cut(datos$minutos_semana, breaks = limites2, right = FALSE)
+fi2 <- as.vector(table(intervalos2))
+
+distribucion2 <- data.frame(
+  intervalo = levels(intervalos2),
+  fi = fi2,
+  Fi = cumsum(fi2),
+  hi_porcentaje = round(fi2 / sum(fi2) * 100, 1),
+  Hi_porcentaje = round(cumsum(fi2) / sum(fi2) * 100, 1)
+)
+distribucion2
+```
+
+\## Tabla de contingencia: nivel de actividad y categoría de frecuencia cardiaca
+
+```{r}
+tabla_cont <- table(Nivel_actividad = datos$nivel_actividad,
+                    Categoria_FC = datos$categoria_fc)
+addmargins(tabla_cont)
+
+## Porcentajes por fila
+
+round(prop.table(tabla_cont, 1) * 100, 1)
+```
+
+\## Porcentajes por fila
+
+```{r}
+round(prop.table(tabla_cont, 1) * 100, 1)
+```
+
+\## Tabla de contingencia: sexo y categoría de frecuencia cardiaca
+
+```{r}
+tabla_sexo <- table(Sexo = datos$sexo, Categoria_FC = datos$categoria_fc)
+addmargins(tabla_sexo)
+round(prop.table(tabla_sexo, 1) * 100, 1)
+```
