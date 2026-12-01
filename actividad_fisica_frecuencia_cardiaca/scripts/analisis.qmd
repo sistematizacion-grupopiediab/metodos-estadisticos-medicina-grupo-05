@@ -1,0 +1,37 @@
+---
+title: "analisis"
+format: html
+editor: visual
+---
+
+## 
+
+## Obtención de datos
+
+La población son adultos de 18 a 60 años. La muestra es de 120 participantes con datos simulados.
+
+```{r}
+set.seed(2026)
+n <- 120
+
+datos <- data.frame(
+  id = 1:n,
+  edad = sample(18:60, n, replace = TRUE),
+  sexo = sample(c("Femenino", "Masculino"), n, replace = TRUE),
+  imc = round(rnorm(n, 25, 3.5), 1),
+  minutos_semana = round(pmax(0, rnorm(n, 130, 80)))
+)
+
+datos$fc_reposo <- round(80 - 0.06 * datos$minutos_semana +
+                         0.15 * (datos$edad - 35) +
+                         0.30 * (datos$imc - 25) + rnorm(n, 0, 5))
+
+datos$nivel_actividad <- cut(datos$minutos_semana, c(-Inf, 59, 149, Inf),
+                             labels = c("Bajo", "Moderado", "Alto"))
+datos$categoria_fc <- cut(datos$fc_reposo, c(-Inf, 64, 79, Inf),
+                          labels = c("Baja", "Intermedia", "Elevada"))
+
+dir.create("data", showWarnings = FALSE)
+write.csv(datos, "data/datos_simulados.csv", row.names = FALSE)
+head(datos)
+```
